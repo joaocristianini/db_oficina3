@@ -11,11 +11,12 @@ Projeto avaliativo desenvolvido para a disciplina de [DEV 1B], com o professor(a
 ## 🖼️ Prints do sistema
 
 ### Tela 1
-![Tela 2](<img width="1919" height="915" alt="image" src="https://github.com/user-attachments/assets/6732d76f-f0d9-4625-b07d-ffec69ad682d" />
-)
+![Tela 2](<img width="1911" height="945" alt="image" src="https://github.com/user-attachments/assets/2ffb7e6f-05db-4240-acf3-d0859fe2c2a9" />)
+
 
 ### Tela 2
-![Tela 2](<img width="1919" height="915" alt="image" src="https://github.com/user-attachments/assets/48b8ea44-7ddd-4d78-8cf2-3f37f623a674" />
+![Tela 2](<img width="1919" height="935" alt="image" src="https://github.com/user-attachments/assets/29285ca6-859a-4bf2-be29-4a4d035f7c04" />
+>
 )
 
 ## ▶️ Como rodar localmente
