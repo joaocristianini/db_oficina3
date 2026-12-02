@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oficina do Danilo Caires — Painel de Serviços Automotivos</title>
+  <style>
+    :root {
+      --bg-base: #07080a;
+      --bg-elevated: #0e1015;
+      --bg-card: #13161d;
+      --bg-card-hover: #191d27;
+      --bg-input: #0b0d12;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(212, 175, 55, 0.34);
+
+      --text-primary: #f5f6f8;
+      --text-secondary: #a8b0be;
+      --text-muted: #6f7785;
+
+      --gold: #d4af37;
+      --gold-bright: #f0cf65;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+
+      --sapphire: #2563eb;
+      --sapphire-bright: #3b82f6;
+      --sapphire-soft: rgba(37, 99, 235, 0.16);
+
+      --copper: #d97706;
+      --copper-bright: #f59e0b;
+      --copper-soft: rgba(217, 119, 6, 0.16);
+
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+
+      --crimson: #ef4444;
+      --crimson-soft: rgba(239, 68, 68, 0.15);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.55);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(37, 99, 235, 0.08), transparent 45%),
+        var(--bg-base);
+      color: var(--text-primary);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Barra fixa superior de data e hora */
+    .datetime-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      background: rgba(7, 8, 10, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .datetime-readout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .clock-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .app-shell {
+      padding-top: 66px;
+      padding-bottom: 54px;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Tela de login inicial com borda RGB animada e visual limpo */
+    @property --rgb-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes rgbSpin {
+      to {
+        --rgb-angle: 360deg;
+      }
+    }
+
+    .login-wrapper {
+      min-height: calc(100vh - 120px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .login-rgb-frame {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      padding: 3px;
+      border-radius: 30px;
+      background: conic-gradient(
+        from var(--rgb-angle),
+        #fff59d,
+        #ffea00,
+        #ffd54f,
+        #ffc107,
+        #ffe082,
+        #ffca28,
+        #fff176,
+        #ffb300,
+        #ffd700,
+        #ffa000,
+        #ffecb3,
+        #fff59d
+      );
+      animation: rgbSpin 4.8s linear infinite, fadeSlideUp 0.45s var(--ease-spring);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .login-rgb-frame::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 32px;
+      background: conic-gradient(
+        from var(--rgb-angle),
+        rgba(255, 245, 157, 0.48),
+        rgba(255, 234, 0, 0.52),
+        rgba(255, 213, 79, 0.46),
+        rgba(255, 193, 7, 0.5),
+        rgba(255, 224, 130, 0.44),
+        rgba(255, 202, 40, 0.5),
+        rgba(255, 241, 118, 0.48),
+        rgba(255, 179, 0, 0.5),
+        rgba(255, 215, 0, 0.52),
+        rgba(255, 160, 0, 0.46),
+        rgba(255, 236, 179, 0.44),
+        rgba(255, 245, 157, 0.48)
+      );
+      filter: blur(18px);
+      opacity: 0.65;
+      z-index: 0;
+      pointer-events: none;
+      animation: rgbSpin 4.8s linear infinite;
+    }
+
+    .login-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: linear-gradient(165deg, rgba(19, 24, 36, 0.98), rgba(10, 13, 20, 0.99));
+      border-radius: 27px;
+      padding: 38px 36px;
+    }
+
+    @media (max-width: 560px) {
+      .login-card {
+        padding: 28px 20px;
+        border-radius: 24px;
+      }
+      .login-rgb-frame {
+        border-radius: 26px;
+      }
+    }
+
+    .login-brand-heading {
+      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffffff 0%, #f5d77f 55%, #7cc4ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .login-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 11px 13px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+      transform: translateY(-1px);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .password-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), color 0.2s ease, background 0.2s ease;
+    }
+
+    .password-toggle:hover {
+      transform: scale(1.06);
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+    }
+
+    /* Botões com animação de zoom elegante e variações de cor */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      user-select: none;
+      transition:
+        transform 0.24s var(--ease-spring),
+        box-shadow 0.24s var(--ease-spring),
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.045) translateY(-2px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b68c1e);
+      color: #090a0d;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.22);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.36);
+    }
+
+    .btn-sapphire {
+      background: linear-gradient(135deg, var(--sapphire-bright), #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-sapphire:hover {
+      box-shadow: 0 12px 26px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-copper {
+      background: linear-gradient(135deg, var(--copper-bright), #b45309);
+      color: #090a0d;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.24);
+    }
+
+    .btn-copper:hover {
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.38);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), #047857);
+      color: #05110c;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22);
+    }
+
+    .btn-emerald:hover {
+      background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.36);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-danger-soft {
+      background: var(--crimson-soft);
+      border-color: rgba(239, 68, 68, 0.32);
+      color: #fca5a5;
+    }
+
+    .btn-danger-soft:hover {
+      background: rgba(239, 68, 68, 0.26);
+      color: #ffffff;
+    }
+
+    .login-hint {
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Cabeçalho interno após o login */
+    .top-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(20, 24, 34, 0.95), rgba(13, 15, 21, 0.96));
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      animation: fadeSlideUp 0.4s var(--ease-spring);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .header-center {
+      text-align: center;
+    }
+
+    .greeting-title {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(90deg, #ffffff 0%, var(--gold-bright) 75%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .greeting-sub {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .header-left, .header-actions {
+        justify-content: center;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Navegação por abas */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .nav-tab {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition:
+        transform 0.22s var(--ease-spring),
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      transform: scale(1.05) translateY(-1px);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-tab.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .nav-tab[data-target="concluidos"].active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-bright);
+    }
+
+    .badge-count {
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    /* Menu inicial com três opções de igual peso visual */
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .entry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .entry-card {
+      position: relative;
+      text-align: left;
+      background: linear-gradient(165deg, rgba(22, 26, 37, 0.96), rgba(12, 14, 20, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 205px;
+      box-shadow: var(--shadow-card);
+      transition:
+        transform 0.28s var(--ease-spring),
+        border-color 0.25s ease,
+        box-shadow 0.28s var(--ease-spring);
+    }
+
+    .entry-card:hover {
+      transform: scale(1.035) translateY(-5px);
+    }
+
+    .entry-card.card-agendamento:hover {
+      border-color: var(--gold);
+      box-shadow: 0 22px 44px rgba(212, 175, 55, 0.18);
+    }
+
+    .entry-card.card-cliente:hover {
+      border-color: var(--sapphire-bright);
+      box-shadow: 0 22px 44px rgba(37, 99, 235, 0.2);
+    }
+
+    .entry-card.card-veiculo:hover {
+      border-color: var(--copper-bright);
+      box-shadow: 0 22px 44px rgba(217, 119, 6, 0.2);
+    }
+
+    .entry-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      transition: transform 0.28s var(--ease-spring);
+    }
+
+    .entry-card:hover .entry-icon {
+      transform: scale(1.12);
+    }
+
+    .card-agendamento .entry-icon {
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .card-cliente .entry-icon {
+      background: var(--sapphire-soft);
+      color: var(--sapphire-bright);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .card-veiculo .entry-icon {
+      background: var(--copper-soft);
+      color: var(--copper-bright);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .entry-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .entry-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .entry-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .card-agendamento .entry-cta { color: var(--gold-bright); }
+    .card-cliente .entry-cta { color: var(--sapphire-bright); }
+    .card-veiculo .entry-cta { color: var(--copper-bright); }
+
+    /* Resumo rápido na visão geral */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: transform 0.24s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .stat-box:hover {
+      transform: scale(1.03) translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Seções de formulário e listagens */
+    .section-card {
+      background: linear-gradient(180deg, rgba(20, 24, 34, 0.95), rgba(13, 15, 21, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      animation: fadeSlideUp 0.35s var(--ease-spring);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+    .col-span-3 {
+      grid-column: span 3;
+    }
+
+    @media (max-width: 820px) {
+      .form-grid, .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2, .col-span-3 {
+        grid-column: span 1;
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Tabelas */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      max-width: 340px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(9, 11, 16, 0.72);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background-color 0.2s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-agendado {
+      background: var(--sapphire-soft);
+      color: var(--sapphire-bright);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .status-andamento {
+      background: var(--copper-soft);
+      color: var(--copper-bright);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .status-concluido {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .action-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 18px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Feedback e notificações */
+    .alert-box {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+
+    .alert-error {
+      background: var(--crimson-soft);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+
+    .alert-success {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #a7f3d0;
+    }
+
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .toast {
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: #141822;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      font-size: 0.88rem;
+      font-weight: 600;
+      animation: toastIn 0.32s var(--ease-spring);
+    }
+
+    .toast.success {
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .toast.error {
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    /* Modal de edição */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 4, 6, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #121620;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      animation: fadeSlideUp 0.28s var(--ease-spring);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .highlight-datetime {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+    }
+
+    .highlight-date {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .highlight-time {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .highlight-service {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--gold);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra fixa de data e hora -->
+  <header class="datetime-bar" aria-label="Data e hora atuais">
+    <div class="brand-mini">
+      <span class="brand-dot"></span>
+      <span>OFICINA DO DANILO CAIRES</span>
+    </div>
+    <div class="datetime-readout">
+      <span id="liveDate">Carregando data...</span>
+      <span id="liveClock" class="clock-pill">--:--:--</span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div class="container">
+      <!-- 1. TELA DE LOGIN INICIAL DO ADMINISTRADOR -->
+      <section id="loginView" class="login-wrapper">
+        <div class="login-rgb-frame">
+          <div class="login-card">
+            <h1 class="login-brand-heading">Oficina do Danilo Caires</h1>
+            <h2 class="login-title">Login do Administrador</h2>
+            <p class="login-subtitle">
+              Acesse sua conta para gerenciar clientes, veículos e agendamentos.
+            </p>
+
+            <div id="loginFeedback" class="alert-box alert-error hidden"></div>
+
+            <form id="loginForm" novalidate>
+              <div class="form-group">
+                <label for="loginEmail">E-mail do administrador</label>
+                <input
+                  id="loginEmail"
+                  type="email"
+                  placeholder="admin@oficina.com"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword">Senha</label>
+                <div class="password-box">
+                  <input
+                    id="loginPassword"
+                    type="password"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                  />
+                  <button type="button" id="togglePasswordBtn" class="password-toggle">Mostrar</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-full">Entrar no Sistema</button>
+            </form>
+
+            <div class="login-hint">
+              <span><strong>Acesso rápido:</strong> admin@oficina.com / 123456</span>
+              <button type="button" id="fillDemoAdminBtn" class="btn btn-ghost btn-sm">Preencher automaticamente</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ÁREA PROTEGIDA APÓS O LOGIN -->
+      <section id="dashboardView" class="hidden">
+        <div class="top-header">
+          <div class="header-left">
+            <span class="welcome-badge">Seja bem vindo, cristianini</span>
+          </div>
+          <div class="header-center">
+            <h1 class="greeting-title">Oficina do Danilo Caires</h1>
+            <p class="greeting-sub">Gestão de clientes, veículos e agenda</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-nav="menu">Menu Inicial</button>
+            <button type="button" id="logoutBtn" class="btn btn-danger-soft btn-sm">Sair</button>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Seções do painel">
+          <button type="button" class="nav-tab active" data-nav="menu">Menu Inicial</button>
+          <button type="button" class="nav-tab" data-nav="agendamento">
+            Agendamento
+          </button>
+          <button type="button" class="nav-tab" data-nav="agenda-ativa">
+            Agenda Ativa <span id="countAgendamentos" class="badge-count">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-nav="cliente">
+            Clientes <span id="countClientes" class="badge-count">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-nav="veiculo">
+            Veículos <span id="countVeiculos" class="badge-count">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-target="concluidos" data-nav="concluidos">
+            Concluídos <span id="countConcluidos" class="badge-count">0</span>
+          </button>
+        </nav>
+
+        <!-- Menu de entrada com três opções de igual peso visual -->
+        <div id="tab-menu" class="tab-panel">
+          <div class="entry-grid">
+            <button type="button" class="entry-card card-agendamento" data-nav="agendamento">
+              <div>
+                <div class="entry-icon">⚙</div>
+                <h2 class="entry-title">Agendamento</h2>
+                <p class="entry-desc">
+                  Marque revisões, trocas de óleo, diagnósticos e serviços com dados completos do cliente e do veículo.
+                </p>
+              </div>
+              <span class="entry-cta">Abrir agendamentos →</span>
+            </button>
+
+            <button type="button" class="entry-card card-cliente" data-nav="cliente">
+              <div>
+                <div class="entry-icon">👤</div>
+                <h2 class="entry-title">Cadastro de Cliente</h2>
+                <p class="entry-desc">
+                  Cadastre novos clientes, telefones de contato, e-mails e observações de atendimento.
+                </p>
+              </div>
+              <span class="entry-cta">Gerenciar clientes →</span>
+            </button>
+
+            <button type="button" class="entry-card card-veiculo" data-nav="veiculo">
+              <div>
+                <div class="entry-icon">🚗</div>
+                <h2 class="entry-title">Cadastro de Veículo</h2>
+                <p class="entry-desc">
+                  Associe veículos aos clientes com modelo, marca, placa, ano, cor e quilometragem.
+                </p>
+              </div>
+              <span class="entry-cta">Gerenciar veículos →</span>
+            </button>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-label">Agendamentos Ativos</div>
+              <div id="statAtivos" class="stat-value" style="color: var(--gold-bright);">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Serviços Concluídos</div>
+              <div id="statConcluidos" class="stat-value" style="color: var(--emerald-bright);">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Clientes Cadastrados</div>
+              <div id="statClientes" class="stat-value" style="color: var(--sapphire-bright);">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Veículos Cadastrados</div>
+              <div id="statVeiculos" class="stat-value" style="color: var(--copper-bright);">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção de cadastro de agendamento -->
+        <div id="tab-agendamento" class="tab-panel hidden">
+          <div class="section-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Novo Agendamento — Oficina do Danilo Caires</h2>
+                <p class="section-sub">
+                  Escolha o cliente e o veículo cadastrado. Para alterar dados de cliente ou veículo, use o botão <strong>Editar</strong> na respectiva aba.
+                </p>
+              </div>
+            </div>
+
+            <div id="agendamentoFeedback" class="alert-box hidden"></div>
+
+            <form id="agendamentoForm" novalidate>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="agClienteSelect">Cliente *</label>
+                  <select id="agClienteSelect" required>
+                    <option value="">— Selecionar cliente —</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="agVeiculoSelect">Veículo do cliente *</label>
+                  <select id="agVeiculoSelect" required>
+                    <option value="">— Selecione um cliente primeiro —</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="agDataHora">Data e hora do agendamento *</label>
+                  <input id="agDataHora" type="datetime-local" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="agServico">Serviço a ser feito *</label>
+                  <input id="agServico" type="text" placeholder="Ex.: Revisão completa e troca de óleo" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="agStatus">Status do serviço</label>
+                  <select id="agStatus">
+                    <option value="Agendado">Agendado</option>
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Concluído">Concluído</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="agObservacoes">Observações do serviço</label>
+                  <input
+                    id="agObservacoes"
+                    type="text"
+                    placeholder="Ex.: Verificar freios, barulho na suspensão..."
+                  />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-gold">Salvar Agendamento</button>
+                <button type="reset" class="btn btn-ghost">Limpar Campos</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Aba separada: Agenda Ativa -->
+        <div id="tab-agenda-ativa" class="tab-panel hidden">
+          <div class="section-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title" style="color: var(--gold-bright);">Agenda Ativa</h2>
+                <p class="section-sub">Acompanhe os agendamentos em aberto com destaque para data, hora e serviço a ser feito.</p>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" data-nav="agendamento">+ Novo Agendamento</button>
+            </div>
+
+            <div class="table-toolbar">
+              <input
+                id="searchAgendamentos"
+                type="search"
+                class="search-input"
+                placeholder="Buscar por cliente, veículo ou serviço..."
+              />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data e Hora</th>
+                    <th>Serviço a ser feito</th>
+                    <th>Cliente e Veículo</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaAgendamentosBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção de clientes -->
+        <div id="tab-cliente" class="tab-panel hidden">
+          <div class="section-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Cadastro de Cliente</h2>
+                <p class="section-sub">Cadastre os dados principais do cliente para agilizar veículos e agendamentos.</p>
+              </div>
+            </div>
+
+            <div id="clienteFeedback" class="alert-box hidden"></div>
+
+            <form id="clienteForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cliNome">Nome completo *</label>
+                  <input id="cliNome" type="text" placeholder="Ex.: Ana Paula Ferreira" required />
+                </div>
+                <div class="form-group">
+                  <label for="cliCpf">CPF *</label>
+                  <input id="cliCpf" type="text" placeholder="000.000.000-00" maxlength="14" required />
+                </div>
+                <div class="form-group">
+                  <label for="cliTelefone">Telefone *</label>
+                  <input id="cliTelefone" type="tel" placeholder="(18) 99876-5432" required />
+                </div>
+                <div class="form-group col-span-2">
+                  <label for="cliEmail">E-mail</label>
+                  <input id="cliEmail" type="email" placeholder="ana.ferreira@exemplo.com" />
+                </div>
+                <div class="form-group">
+                  <label for="cliObservacoes">Observações do cliente</label>
+                  <textarea id="cliObservacoes" placeholder="Preferência de horário, endereço ou histórico breve..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-sapphire">Salvar Cliente</button>
+                <button type="reset" class="btn btn-ghost">Limpar Campos</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="section-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Clientes Cadastrados</h2>
+                <p class="section-sub">Consulte, edite ou exclua registros de clientes.</p>
+              </div>
+            </div>
+
+            <div class="table-toolbar">
+              <input
+                id="searchClientes"
+                type="search"
+                class="search-input"
+                placeholder="Buscar cliente por nome, telefone ou e-mail..."
+              />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Observações</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaClientesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção de veículos -->
+        <div id="tab-veiculo" class="tab-panel hidden">
+          <div class="section-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Cadastro de Veículo</h2>
+                <p class="section-sub">Cadastre o veículo e associe a um cliente para preenchimento rápido nos agendamentos.</p>
+              </div>
+            </div>
+
+            <div id="veiculoFeedback" class="alert-box hidden"></div>
+
+            <form id="veiculoForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="veiClienteSelect">Proprietário / Cliente</label>
+                  <select id="veiClienteSelect">
+                    <option value="">— Selecionar cliente —</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="veiMarca">Marca</label>
+                  <input id="veiMarca" type="text" placeholder="Ex.: Volkswagen" />
+                </div>
+                <div class="form-group">
+                  <label for="veiModelo">Modelo *</label>
+                  <input id="veiModelo" type="text" placeholder="Ex.: Virtus Highline" required />
+                </div>
+                <div class="form-group">
+                  <label for="veiPlaca">Placa *</label>
+                  <input id="veiPlaca" type="text" placeholder="BRA2E19" maxlength="10" required />
+                </div>
+                <div class="form-group">
+                  <label for="veiAno">Ano</label>
+                  <input id="veiAno" type="number" min="1950" max="2030" placeholder="2021" />
+                </div>
+                <div class="form-group">
+                  <label for="veiCor">Cor</label>
+                  <input id="veiCor" type="text" placeholder="Branco" />
+                </div>
+                <div class="form-group">
+                  <label for="veiKm">Quilometragem (km)</label>
+                  <input id="veiKm" type="number" min="0" placeholder="36200" />
+                </div>
+                <div class="form-group col-span-2">
+                  <label for="veiNotas">Notas do veículo</label>
+                  <input id="veiNotas" type="text" placeholder="Ex.: Correia dentada trocada aos 30.000 km" />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-copper">Salvar Veículo</button>
+                <button type="reset" class="btn btn-ghost">Limpar Campos</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="section-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Veículos Cadastrados</h2>
+                <p class="section-sub">Lista completa de veículos cadastrados na oficina.</p>
+              </div>
+            </div>
+
+            <div class="table-toolbar">
+              <input
+                id="searchVeiculos"
+                type="search"
+                class="search-input"
+                placeholder="Buscar por placa, modelo, marca ou cliente..."
+              />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Placa</th>
+                    <th>Veículo</th>
+                    <th>Proprietário</th>
+                    <th>Ano / Cor</th>
+                    <th>KM</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaVeiculosBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção dedicada de agendamentos concluídos -->
+        <div id="tab-concluidos" class="tab-panel hidden">
+          <div class="section-card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title" style="color: var(--emerald-bright);">Agendamentos Concluídos</h2>
+                <p class="section-sub">
+                  Todos os serviços marcados como <strong>Concluído</strong> aparecem aqui automaticamente. Você pode reabrir caso precise de ajuste.
+                </p>
+              </div>
+            </div>
+
+            <div class="table-toolbar">
+              <input
+                id="searchConcluidos"
+                type="search"
+                class="search-input"
+                placeholder="Buscar concluídos por cliente, placa ou serviço..."
+              />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data / Hora</th>
+                    <th>Cliente</th>
+                    <th>Veículo</th>
+                    <th>Serviço</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaConcluidosBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de edição genérico -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="editModalTitle" class="section-title">Editar Registro</h3>
+        <button type="button" id="closeModalBtn" class="btn btn-ghost btn-sm">Fechar</button>
+      </div>
+      <form id="editModalForm"></form>
+    </div>
+  </div>
+
+  <!-- Container de notificações -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      session: "cristianini_auto_session_v1",
+      clientes: "cristianini_auto_clientes_v1",
+      veiculos: "cristianini_auto_veiculos_v1",
+      agendamentos: "cristianini_auto_agendamentos_v1"
+    };
+
+    const ADMIN_CREDENTIALS = {
+      email: "admin@oficina.com",
+      password: "123456",
+      displayName: "Cristianini"
+    };
+
+    function getOffsetDateTimeLocal(dayOffset, hour, minute) {
+      const d = new Date();
+      d.setDate(d.getDate() + dayOffset);
+      d.setHours(hour, minute, 0, 0);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function cloneDefaultData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    const seedData = {
+      clientes: [
+        {
+          id: "cli-1",
+          nome: "Carlos Eduardo Rocha",
+          cpf: "123.456.789-01",
+          telefone: "(18) 99145-8820",
+          email: "carlos.rocha@exemplo.com",
+          observacoes: "Prefere atendimento no período da manhã."
+        },
+        {
+          id: "cli-2",
+          nome: "Fernanda Lima Souza",
+          cpf: "987.654.321-09",
+          telefone: "(18) 99710-3341",
+          email: "fernanda.souza@exemplo.com",
+          observacoes: "Solicita aviso prévio antes de trocar peças."
+        }
+      ],
+      veiculos: [
+        {
+          id: "vei-1",
+          clienteId: "cli-1",
+          clienteNome: "Carlos Eduardo Rocha",
+          clienteCpf: "123.456.789-01",
+          clienteEmail: "carlos.rocha@exemplo.com",
+          marca: "Honda",
+          modelo: "Civic EXL 2.0",
+          placa: "BRA-2E19",
+          ano: "2021",
+          cor: "Cinza",
+          km: "52400",
+          notas: "Revisão periódica em dia."
+        },
+        {
+          id: "vei-2",
+          clienteId: "cli-2",
+          clienteNome: "Fernanda Lima Souza",
+          clienteCpf: "987.654.321-09",
+          clienteEmail: "fernanda.souza@exemplo.com",
+          marca: "Hyundai",
+          modelo: "HB20 Comfort",
+          placa: "FGH-4I56",
+          ano: "2020",
+          cor: "Branco",
+          km: "61900",
+          notas: "Alinhamento e balanceamento recentes."
+        }
+      ],
+      agendamentos: [
+        {
+          id: "ag-1",
+          clienteId: "cli-1",
+          clienteNome: "Carlos Eduardo Rocha",
+          telefone: "(18) 99145-8820",
+          veiculoId: "vei-1",
+          modelo: "Honda Civic EXL 2.0",
+          placa: "BRA-2E19",
+          ano: "2021",
+          cor: "Cinza",
+          km: "52400",
+          servico: "Troca de óleo e filtros",
+          dataHora: getOffsetDateTimeLocal(1, 9, 30),
+          status: "Agendado",
+          observacoes: "Utilizar óleo sintético 5W30."
+        },
+        {
+          id: "ag-2",
+          clienteId: "cli-2",
+          clienteNome: "Fernanda Lima Souza",
+          telefone: "(18) 99710-3341",
+          veiculoId: "vei-2",
+          modelo: "Hyundai HB20 Comfort",
+          placa: "FGH-4I56",
+          ano: "2020",
+          cor: "Branco",
+          km: "61900",
+          servico: "Revisão de freios e suspensão",
+          dataHora: getOffsetDateTimeLocal(-1, 14, 0),
+          status: "Concluído",
+          observacoes: "Pastilhas dianteiras substituídas e testadas."
+        }
+      ]
+    };
+
+    function readCollection(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) {
+          localStorage.setItem(key, JSON.stringify(fallback));
+          return cloneDefaultData(fallback);
+        }
+        return JSON.parse(raw);
+      } catch {
+        return cloneDefaultData(fallback);
+      }
+    }
+
+    function writeCollection(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Ignora erro de armazenamento em modo restrito do navegador
+      }
+    }
+
+    const state = {
+      session: null,
+      clientes: readCollection(STORAGE_KEYS.clientes, seedData.clientes),
+      veiculos: readCollection(STORAGE_KEYS.veiculos, seedData.veiculos),
+      agendamentos: readCollection(STORAGE_KEYS.agendamentos, seedData.agendamentos),
+      activeTab: "menu",
+      editing: null
+    };
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatCpf(cpf) {
+      const digits = String(cpf || "").replace(/\D/g, "").slice(0, 11);
+      if (digits.length <= 3) return digits;
+      if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
+      if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+      return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
+    }
+
+    function onlyDigits(val) {
+      return String(val || "").replace(/\D/g, "");
+    }
+
+    function normalizePlate(plate) {
+      const clean = String(plate || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (clean.length === 7) {
+        if (/^[A-Z]{3}[0-9]{4}$/.test(clean)) {
+          return `${clean.slice(0, 3)}-${clean.slice(3)}`;
+        }
+        return clean;
+      }
+      return clean;
+    }
+
+    function formatDateTimeDisplay(isoLocal) {
+      if (!isoLocal) return "—";
+      const date = new Date(isoLocal);
+      if (Number.isNaN(date.getTime())) return isoLocal;
+      return date.toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
+    }
+
+    function setBoxFeedback(elementId, message, type = "error") {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      if (!message) {
+        el.textContent = "";
+        el.classList.add("hidden");
+        return;
+      }
+      el.textContent = message;
+      el.className = `alert-box ${type === "error" ? "alert-error" : "alert-success"}`;
+      el.classList.remove("hidden");
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const dateEl = document.getElementById("liveDate");
+      const clockEl = document.getElementById("liveClock");
+      if (dateEl) {
+        const formattedDate = now.toLocaleDateString("pt-BR", {
+          weekday: "long",
+          day: "2-digit",
+          month: "long",
+          year: "numeric"
+        });
+        dateEl.textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+      }
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString("pt-BR", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+    }
+
+    function syncAuthView() {
+      let saved = null;
+      try {
+        saved = sessionStorage.getItem(STORAGE_KEYS.session);
+      } catch {
+        saved = null;
+      }
+      state.session = saved ? JSON.parse(saved) : null;
+
+      const loginView = document.getElementById("loginView");
+      const dashboardView = document.getElementById("dashboardView");
+
+      if (state.session && state.session.authenticated) {
+        loginView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+        populateSelects();
+        renderAll();
+        switchTab(state.activeTab || "menu");
+      } else {
+        dashboardView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+    }
+
+    function switchTab(tabName) {
+      if (!state.session || !state.session.authenticated) return;
+      state.activeTab = tabName;
+
+      document.querySelectorAll(".nav-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.nav === tabName);
+      });
+
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+
+      if (tabName === "agendamento") {
+        const dtInput = document.getElementById("agDataHora");
+        if (dtInput && !dtInput.value) {
+          dtInput.value = getOffsetDateTimeLocal(0, 10, 0);
+        }
+      }
+    }
+
+    function findMatchingCliente({ clienteId = "", nome = "", cpf = "", email = "" }) {
+      if (clienteId) {
+        const byId = state.clientes.find((c) => c.id === clienteId);
+        if (byId) return byId;
+      }
+      const cpfDigits = onlyDigits(cpf);
+      if (cpfDigits.length >= 11) {
+        const byCpf = state.clientes.find((c) => onlyDigits(c.cpf) === cpfDigits);
+        if (byCpf) return byCpf;
+      }
+      const emailClean = String(email || "").trim().toLowerCase();
+      if (emailClean) {
+        const byEmail = state.clientes.find((c) => String(c.email || "").trim().toLowerCase() === emailClean);
+        if (byEmail) return byEmail;
+      }
+      const nomeClean = String(nome || "").trim().toLowerCase();
+      if (nomeClean) {
+        const exactNome = state.clientes.find((c) => String(c.nome || "").trim().toLowerCase() === nomeClean);
+        if (exactNome) return exactNome;
+      }
+      return null;
+    }
+
+    function getVeiculosDoCliente(criteria) {
+      const clienteId = criteria.clienteId || "";
+      const cpfDigits = onlyDigits(criteria.cpf);
+      const emailClean = String(criteria.email || "").trim().toLowerCase();
+      const nomeClean = String(criteria.nome || "").trim().toLowerCase();
+
+      const hasAnyFilter = Boolean(clienteId || cpfDigits.length >= 3 || emailClean || nomeClean.length >= 2);
+      if (!hasAnyFilter) {
+        return [];
+      }
+
+      const matchedClient = findMatchingCliente(criteria);
+
+      return state.veiculos.filter((v) => {
+        if (matchedClient) {
+          if (v.clienteId && v.clienteId === matchedClient.id) return true;
+          if (matchedClient.cpf && onlyDigits(v.clienteCpf) === onlyDigits(matchedClient.cpf)) return true;
+          if (matchedClient.email && String(v.clienteEmail || "").trim().toLowerCase() === String(matchedClient.email).trim().toLowerCase()) return true;
+          if (matchedClient.nome && String(v.clienteNome || "").trim().toLowerCase() === String(matchedClient.nome).trim().toLowerCase()) return true;
+          return false;
+        }
+        if (clienteId && v.clienteId === clienteId) return true;
+        if (cpfDigits.length >= 3 && onlyDigits(v.clienteCpf).includes(cpfDigits)) return true;
+        if (emailClean && String(v.clienteEmail || "").trim().toLowerCase().includes(emailClean)) return true;
+        if (nomeClean.length >= 2 && String(v.clienteNome || "").trim().toLowerCase().includes(nomeClean)) return true;
+        return false;
+      });
+    }
+
+    function refreshAgendamentoVeiculoOptions() {
+      const agVeiculoSelect = document.getElementById("agVeiculoSelect");
+      if (!agVeiculoSelect) return;
+
+      const clienteId = document.getElementById("agClienteSelect")?.value || "";
+      if (!clienteId) {
+        agVeiculoSelect.innerHTML = '<option value="">— Selecione um cliente primeiro —</option>';
+        agVeiculoSelect.value = "";
+        return;
+      }
+
+      const matches = getVeiculosDoCliente({ clienteId });
+      if (matches.length === 0) {
+        agVeiculoSelect.innerHTML = '<option value="">— Nenhum veículo cadastrado para este cliente —</option>';
+        agVeiculoSelect.value = "";
+        return;
+      }
+
+      const current = agVeiculoSelect.value;
+      agVeiculoSelect.innerHTML =
+        '<option value="">— Selecione o veículo deste cliente —</option>' +
+        matches
+          .map(
+            (v) =>
+              `<option value="${escapeHtml(v.id)}">${escapeHtml(v.placa)} — ${escapeHtml(v.marca ? v.marca + " " : "")}${escapeHtml(v.modelo)}</option>`
+          )
+          .join("");
+
+      agVeiculoSelect.value = matches.some((m) => m.id === current) ? current : "";
+    }
+
+    function populateSelects() {
+      const agClienteSelect = document.getElementById("agClienteSelect");
+      const veiClienteSelect = document.getElementById("veiClienteSelect");
+
+      if (agClienteSelect) {
+        const current = agClienteSelect.value;
+        agClienteSelect.innerHTML =
+          '<option value="">— Selecionar cliente —</option>' +
+          state.clientes
+            .map(
+              (c) =>
+                `<option value="${escapeHtml(c.id)}">${escapeHtml(c.nome)}${c.cpf ? ` • CPF: ${escapeHtml(c.cpf)}` : ""}${c.email ? ` • ${escapeHtml(c.email)}` : ""}</option>`
+            )
+            .join("");
+        agClienteSelect.value = current;
+      }
+
+      if (veiClienteSelect) {
+        const current = veiClienteSelect.value;
+        veiClienteSelect.innerHTML =
+          '<option value="">— Selecionar cliente —</option>' +
+          state.clientes
+            .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.nome)}${c.cpf ? ` (${escapeHtml(c.cpf)})` : ""}</option>`)
+            .join("");
+        veiClienteSelect.value = current;
+      }
+
+      refreshAgendamentoVeiculoOptions();
+    }
+
+    function renderAll() {
+      renderStats();
+      renderAgendamentosAtivos();
+      renderAgendamentosConcluidos();
+      renderClientes();
+      renderVeiculos();
+    }
+
+    function renderStats() {
+      const ativos = state.agendamentos.filter((a) => a.status !== "Concluído");
+      const concluidos = state.agendamentos.filter((a) => a.status === "Concluído");
+
+      document.getElementById("statAtivos").textContent = ativos.length;
+      document.getElementById("statConcluidos").textContent = concluidos.length;
+      document.getElementById("statClientes").textContent = state.clientes.length;
+      document.getElementById("statVeiculos").textContent = state.veiculos.length;
+
+      document.getElementById("countAgendamentos").textContent = ativos.length;
+      document.getElementById("countConcluidos").textContent = concluidos.length;
+      document.getElementById("countClientes").textContent = state.clientes.length;
+      document.getElementById("countVeiculos").textContent = state.veiculos.length;
+    }
+
+    function getStatusBadge(status) {
+      if (status === "Concluído") {
+        return '<span class="status-pill status-concluido">✓ Concluído</span>';
+      }
+      if (status === "Em andamento") {
+        return '<span class="status-pill status-andamento">● Em andamento</span>';
+      }
+      return '<span class="status-pill status-agendado">◷ Agendado</span>';
+    }
+
+    function formatSplitDateTime(isoLocal) {
+      const d = new Date(isoLocal);
+      if (Number.isNaN(d.getTime())) {
+        return { dateStr: isoLocal || "—", timeStr: "" };
+      }
+      return {
+        dateStr: d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }),
+        timeStr: d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      };
+    }
+
+    function renderAgendamentosAtivos() {
+      const tbody = document.getElementById("tabelaAgendamentosBody");
+      const query = (document.getElementById("searchAgendamentos")?.value || "").trim().toLowerCase();
+
+      const rows = state.agendamentos.filter((item) => {
+        if (item.status === "Concluído") return false;
+        if (!query) return true;
+        return [item.clienteNome, item.modelo, item.placa, item.servico, item.observacoes]
+          .some((val) => String(val || "").toLowerCase().includes(query));
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="5" class="empty-state">Nenhum agendamento ativo na Agenda Ativa.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map((item) => {
+          const { dateStr, timeStr } = formatSplitDateTime(item.dataHora);
+          return `
+            <tr>
+              <td>
+                <div class="highlight-datetime">
+                  <span class="highlight-date">📅 ${escapeHtml(dateStr)}</span>
+                  ${timeStr ? `<span class="highlight-time">🕒 ${escapeHtml(timeStr)}</span>` : ""}
+                </div>
+              </td>
+              <td>
+                <div class="highlight-service">${escapeHtml(item.servico)}</div>
+                ${item.observacoes ? `<div style="font-size:0.8rem;color:var(--text-secondary);margin-top:6px;">${escapeHtml(item.observacoes)}</div>` : ""}
+              </td>
+              <td>
+                <div><strong>${escapeHtml(item.clienteNome)}</strong></div>
+                <div style="font-size:0.82rem;color:var(--text-secondary);">
+                  ${escapeHtml(item.modelo)}${item.placa ? ` • <strong>${escapeHtml(item.placa)}</strong>` : ""}
+                </div>
+              </td>
+              <td>${getStatusBadge(item.status)}</td>
+              <td>
+                <div class="action-cell">
+                  <button type="button" class="btn btn-emerald btn-sm" onclick="markAgendamentoConcluido('${escapeHtml(item.id)}')">
+                    Concluir
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openEditAgendamento('${escapeHtml(item.id)}')">
+                    Editar
+                  </button>
+                  <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteAgendamento('${escapeHtml(item.id)}')">
+                    Excluir
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAgendamentosConcluidos() {
+      const tbody = document.getElementById("tabelaConcluidosBody");
+      const query = (document.getElementById("searchConcluidos")?.value || "").trim().toLowerCase();
+
+      const rows = state.agendamentos.filter((item) => {
+        if (item.status !== "Concluído") return false;
+        if (!query) return true;
+        return [item.clienteNome, item.modelo, item.placa, item.servico, item.observacoes]
+          .some((val) => String(val || "").toLowerCase().includes(query));
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="6" class="empty-state">Ainda não existem agendamentos concluídos.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map((item) => {
+          const detalhesCarro = [
+            item.placa ? `<strong>${escapeHtml(item.placa)}</strong>` : "",
+            item.ano || "",
+            item.cor || "",
+            item.km ? `${escapeHtml(item.km)} km` : ""
+          ]
+            .filter(Boolean)
+            .join(" • ");
+
+          return `
+            <tr>
+              <td>${escapeHtml(formatDateTimeDisplay(item.dataHora))}</td>
+              <td>
+                <div><strong>${escapeHtml(item.clienteNome)}</strong></div>
+                <div style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(item.telefone || "Sem telefone")}</div>
+              </td>
+              <td>
+                <div>${escapeHtml(item.modelo)}</div>
+                <div style="font-size:0.78rem;color:var(--text-secondary);">${detalhesCarro || "—"}</div>
+              </td>
+              <td>
+                <div><strong>${escapeHtml(item.servico)}</strong></div>
+                ${item.observacoes ? `<div style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(item.observacoes)}</div>` : ""}
+              </td>
+              <td>${getStatusBadge(item.status)}</td>
+              <td>
+                <div class="action-cell">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="reopenAgendamento('${escapeHtml(item.id)}')">
+                    Reabrir
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openEditAgendamento('${escapeHtml(item.id)}')">
+                    Editar
+                  </button>
+                  <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteAgendamento('${escapeHtml(item.id)}')">
+                    Excluir
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderClientes() {
+      const tbody = document.getElementById("tabelaClientesBody");
+      const query = (document.getElementById("searchClientes")?.value || "").trim().toLowerCase();
+
+      const rows = state.clientes.filter((c) => {
+        if (!query) return true;
+        return [c.nome, c.cpf, c.telefone, c.email, c.observacoes]
+          .some((val) => String(val || "").toLowerCase().includes(query));
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="6" class="empty-state">Nenhum cliente cadastrado até o momento.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map(
+          (c) => `
+          <tr>
+            <td><strong>${escapeHtml(c.nome)}</strong></td>
+            <td>${escapeHtml(c.cpf || "—")}</td>
+            <td>${escapeHtml(c.telefone)}</td>
+            <td>${escapeHtml(c.email || "—")}</td>
+            <td>${escapeHtml(c.observacoes || "—")}</td>
+            <td>
+              <div class="action-cell">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openEditCliente('${escapeHtml(c.id)}')">
+                  Editar
+                </button>
+                <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteCliente('${escapeHtml(c.id)}')">
+                  Excluir
+                </button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderVeiculos() {
+      const tbody = document.getElementById("tabelaVeiculosBody");
+      const query = (document.getElementById("searchVeiculos")?.value || "").trim().toLowerCase();
+
+      const rows = state.veiculos.filter((v) => {
+        if (!query) return true;
+        return [v.placa, v.marca, v.modelo, v.clienteNome, v.cor, v.notas]
+          .some((val) => String(val || "").toLowerCase().includes(query));
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="6" class="empty-state">Nenhum veículo cadastrado até o momento.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map(
+          (v) => `
+          <tr>
+            <td><strong>${escapeHtml(v.placa)}</strong></td>
+            <td>${escapeHtml([v.marca, v.modelo].filter(Boolean).join(" "))}</td>
+            <td>${escapeHtml(v.clienteNome || "Não associado")}</td>
+            <td>${escapeHtml([v.ano, v.cor].filter(Boolean).join(" • ") || "—")}</td>
+            <td>${v.km ? `${escapeHtml(v.km)} km` : "—"}</td>
+            <td>
+              <div class="action-cell">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openEditVeiculo('${escapeHtml(v.id)}')">
+                  Editar
+                </button>
+                <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteVeiculo('${escapeHtml(v.id)}')">
+                  Excluir
+                </button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    /* Eventos de autenticação */
+    document.getElementById("togglePasswordBtn").addEventListener("click", () => {
+      const input = document.getElementById("loginPassword");
+      const btn = document.getElementById("togglePasswordBtn");
+      const isPassword = input.type === "password";
+      input.type = isPassword ? "text" : "password";
+      btn.textContent = isPassword ? "Ocultar" : "Mostrar";
+    });
+
+    document.getElementById("fillDemoAdminBtn").addEventListener("click", () => {
+      document.getElementById("loginEmail").value = ADMIN_CREDENTIALS.email;
+      document.getElementById("loginPassword").value = ADMIN_CREDENTIALS.password;
+      setBoxFeedback("loginFeedback", "");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      if (!email || !password) {
+        setBoxFeedback("loginFeedback", "Preencha o e-mail e a senha para entrar.");
+        return;
+      }
+
+      if (email === ADMIN_CREDENTIALS.email && password === ADMIN_CREDENTIALS.password) {
+        setBoxFeedback("loginFeedback", "");
+        const payload = {
+          authenticated: true,
+          name: ADMIN_CREDENTIALS.displayName,
+          email: ADMIN_CREDENTIALS.email,
+          loggedAt: new Date().toISOString()
+        };
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.session, JSON.stringify(payload));
+        } catch {
+          // Ignora erro de armazenamento em modo restrito
+        }
+        state.session = payload;
+        state.activeTab = "menu";
+        syncAuthView();
+        showToast("Bem-vinda, Cristianini! Sessão iniciada.");
+      } else {
+        setBoxFeedback("loginFeedback", "Credenciais inválidas. Verifique o e-mail e a senha.");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      try {
+        sessionStorage.removeItem(STORAGE_KEYS.session);
+      } catch {
+        // Ignora erro de armazenamento em modo restrito
+      }
+      state.session = null;
+      document.getElementById("loginForm").reset();
+      syncAuthView();
+      showToast("Sessão encerrada com segurança.");
+    });
+
+    /* Navegação */
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const target = el.dataset.nav;
+        if (target) switchTab(target);
+      });
+    });
+
+    /* Máscara de CPF e filtragem estrita de veículos por cliente (nome, CPF ou e-mail) */
+    document.getElementById("cliCpf").addEventListener("input", (e) => {
+      e.target.value = formatCpf(e.target.value);
+    });
+
+    document.getElementById("agClienteSelect").addEventListener("change", () => {
+      refreshAgendamentoVeiculoOptions();
+    });
+
+    /* Envio de agendamento */
+    document.getElementById("agendamentoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const clienteId = document.getElementById("agClienteSelect").value;
+      const veiculoId = document.getElementById("agVeiculoSelect").value;
+      const servico = document.getElementById("agServico").value.trim();
+      const dataHora = document.getElementById("agDataHora").value;
+      const status = document.getElementById("agStatus").value;
+
+      const clienteObj = state.clientes.find((c) => c.id === clienteId);
+      const veiculoObj = state.veiculos.find((v) => v.id === veiculoId);
+
+      if (!clienteObj || !veiculoObj || !servico || !dataHora) {
+        setBoxFeedback(
+          "agendamentoFeedback",
+          "Selecione o cliente e o veículo cadastrado, e preencha a data/hora e o serviço a ser feito."
+        );
+        return;
+      }
+
+      setBoxFeedback("agendamentoFeedback", "");
+
+      const novoAgendamento = {
+        id: `ag-${Date.now()}`,
+        clienteId: clienteObj.id,
+        clienteNome: clienteObj.nome,
+        telefone: clienteObj.telefone || "",
+        veiculoId: veiculoObj.id,
+        modelo: [veiculoObj.marca, veiculoObj.modelo].filter(Boolean).join(" "),
+        placa: veiculoObj.placa || "",
+        ano: veiculoObj.ano || "",
+        cor: veiculoObj.cor || "",
+        km: veiculoObj.km || "",
+        servico,
+        dataHora,
+        status,
+        observacoes: document.getElementById("agObservacoes").value.trim()
+      };
+
+      state.agendamentos.unshift(novoAgendamento);
+      writeCollection(STORAGE_KEYS.agendamentos, state.agendamentos);
+      renderAll();
+
+      e.target.reset();
+      refreshAgendamentoVeiculoOptions();
+      document.getElementById("agDataHora").value = getOffsetDateTimeLocal(0, 10, 0);
+
+      if (status === "Concluído") {
+        showToast("Agendamento marcado como Concluído e enviado para a aba Concluídos!");
+        switchTab("concluidos");
+      } else {
+        showToast("Agendamento salvo na Agenda Ativa!");
+        switchTab("agenda-ativa");
+      }
+    });
+
+    /* Envio de cliente */
+    document.getElementById("clienteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("cliNome").value.trim();
+      const cpf = formatCpf(document.getElementById("cliCpf").value);
+      const telefone = document.getElementById("cliTelefone").value.trim();
+      const email = document.getElementById("cliEmail").value.trim();
+      const observacoes = document.getElementById("cliObservacoes").value.trim();
+
+      if (!nome || !cpf || !telefone) {
+        setBoxFeedback("clienteFeedback", "Informe pelo menos o nome completo, o CPF e o telefone do cliente.");
+        return;
+      }
+
+      if (onlyDigits(cpf).length !== 11) {
+        setBoxFeedback("clienteFeedback", "Digite um CPF válido com 11 dígitos.");
+        return;
+      }
+
+      setBoxFeedback("clienteFeedback", "");
+      state.clientes.unshift({
+        id: `cli-${Date.now()}`,
+        nome,
+        cpf,
+        telefone,
+        email,
+        observacoes
+      });
+      writeCollection(STORAGE_KEYS.clientes, state.clientes);
+      populateSelects();
+      renderAll();
+      e.target.reset();
+      showToast("Cliente salvo com sucesso.");
+    });
+
+    /* Envio de veículo */
+    document.getElementById("veiculoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const clienteId = document.getElementById("veiClienteSelect").value;
+      const clienteObj = state.clientes.find((c) => c.id === clienteId);
+      const marca = document.getElementById("veiMarca").value.trim();
+      const modelo = document.getElementById("veiModelo").value.trim();
+      const placa = normalizePlate(document.getElementById("veiPlaca").value);
+
+      if (!modelo || !placa) {
+        setBoxFeedback("veiculoFeedback", "Preencha pelo menos o modelo e a placa do veículo.");
+        return;
+      }
+
+      setBoxFeedback("veiculoFeedback", "");
+      state.veiculos.unshift({
+        id: `vei-${Date.now()}`,
+        clienteId,
+        clienteNome: clienteObj ? clienteObj.nome : "",
+        clienteCpf: clienteObj ? clienteObj.cpf || "" : "",
+        clienteEmail: clienteObj ? clienteObj.email || "" : "",
+        marca,
+        modelo,
+        placa,
+        ano: document.getElementById("veiAno").value.trim(),
+        cor: document.getElementById("veiCor").value.trim(),
+        km: document.getElementById("veiKm").value.trim(),
+        notas: document.getElementById("veiNotas").value.trim()
+      });
+      writeCollection(STORAGE_KEYS.veiculos, state.veiculos);
+      populateSelects();
+      renderAll();
+      e.target.reset();
+      showToast("Veículo salvo com sucesso.");
+    });
+
+    /* Ações de agendamento e conclusão automática */
+    window.markAgendamentoConcluido = function (id) {
+      const item = state.agendamentos.find((a) => a.id === id);
+      if (!item) return;
+      item.status = "Concluído";
+      writeCollection(STORAGE_KEYS.agendamentos, state.agendamentos);
+      renderAll();
+      showToast("Serviço concluído e enviado para a aba Concluídos!");
+      switchTab("concluidos");
+    };
+
+    window.reopenAgendamento = function (id) {
+      const item = state.agendamentos.find((a) => a.id === id);
+      if (!item) return;
+      item.status = "Agendado";
+      writeCollection(STORAGE_KEYS.agendamentos, state.agendamentos);
+      renderAll();
+      showToast("Agendamento reaberto na Agenda Ativa.");
+      switchTab("agenda-ativa");
+    };
+
+    window.deleteAgendamento = function (id) {
+      state.agendamentos = state.agendamentos.filter((a) => a.id !== id);
+      writeCollection(STORAGE_KEYS.agendamentos, state.agendamentos);
+      renderAll();
+      showToast("Agendamento excluído.");
+    };
+
+    window.deleteCliente = function (id) {
+      state.clientes = state.clientes.filter((c) => c.id !== id);
+      writeCollection(STORAGE_KEYS.clientes, state.clientes);
+      populateSelects();
+      renderAll();
+      showToast("Cliente excluído.");
+    };
+
+    window.deleteVeiculo = function (id) {
+      state.veiculos = state.veiculos.filter((v) => v.id !== id);
+      writeCollection(STORAGE_KEYS.veiculos, state.veiculos);
+      populateSelects();
+      renderAll();
+      showToast("Veículo excluído.");
+    };
+
+    /* Modal de edição */
+    const modalEl = document.getElementById("editModal");
+    const modalForm = document.getElementById("editModalForm");
+
+    function closeModal() {
+      modalEl.classList.add("hidden");
+      modalForm.innerHTML = "";
+      state.editing = null;
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+
+    window.openEditAgendamento = function (id) {
+      const item = state.agendamentos.find((a) => a.id === id);
+      if (!item) return;
+      state.editing = { type: "agendamento", id };
+      document.getElementById("editModalTitle").textContent = "Editar Agendamento";
+
+      modalForm.innerHTML = `
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Cliente</label>
+            <input name="clienteNome" type="text" value="${escapeHtml(item.clienteNome)}" required />
+          </div>
+          <div class="form-group">
+            <label>Telefone</label>
+            <input name="telefone" type="tel" value="${escapeHtml(item.telefone || "")}" />
+          </div>
+          <div class="form-group">
+            <label>Modelo do carro</label>
+            <input name="modelo" type="text" value="${escapeHtml(item.modelo)}" required />
+          </div>
+          <div class="form-group">
+            <label>Placa</label>
+            <input name="placa" type="text" value="${escapeHtml(item.placa)}" required />
+          </div>
+          <div class="form-group">
+            <label>Ano</label>
+            <input name="ano" type="text" value="${escapeHtml(item.ano || "")}" />
+          </div>
+          <div class="form-group">
+            <label>Cor</label>
+            <input name="cor" type="text" value="${escapeHtml(item.cor || "")}" />
+          </div>
+          <div class="form-group">
+            <label>Quilometragem (km)</label>
+            <input name="km" type="text" value="${escapeHtml(item.km || "")}" />
+          </div>
+          <div class="form-group">
+            <label>Data e hora</label>
+            <input name="dataHora" type="datetime-local" value="${escapeHtml(item.dataHora)}" required />
+          </div>
+          <div class="form-group">
+            <label>Serviço</label>
+            <input name="servico" type="text" value="${escapeHtml(item.servico)}" required />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select name="status">
+              <option value="Agendado" ${item.status === "Agendado" ? "selected" : ""}>Agendado</option>
+              <option value="Em andamento" ${item.status === "Em andamento" ? "selected" : ""}>Em andamento</option>
+              <option value="Concluído" ${item.status === "Concluído" ? "selected" : ""}>Concluído</option>
+            </select>
+          </div>
+          <div class="form-group col-span-2">
+            <label>Observações</label>
+            <textarea name="observacoes">${escapeHtml(item.observacoes || "")}</textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold">Salvar Alterações</button>
+          <button type="button" class="btn btn-ghost" onclick="document.getElementById('closeModalBtn').click()">Cancelar</button>
+        </div>
+      `;
+      modalEl.classList.remove("hidden");
+    };
+
+    window.openEditCliente = function (id) {
+      const item = state.clientes.find((c) => c.id === id);
+      if (!item) return;
+      state.editing = { type: "cliente", id };
+      document.getElementById("editModalTitle").textContent = "Editar Cliente";
+
+      modalForm.innerHTML = `
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Nome completo</label>
+            <input name="nome" type="text" value="${escapeHtml(item.nome)}" required />
+          </div>
+          <div class="form-group">
+            <label>CPF</label>
+            <input name="cpf" type="text" maxlength="14" value="${escapeHtml(item.cpf || "")}" required />
+          </div>
+          <div class="form-group">
+            <label>Telefone</label>
+            <input name="telefone" type="tel" value="${escapeHtml(item.telefone)}" required />
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input name="email" type="email" value="${escapeHtml(item.email || "")}" />
+          </div>
+          <div class="form-group col-span-2">
+            <label>Observações</label>
+            <textarea name="observacoes">${escapeHtml(item.observacoes || "")}</textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-sapphire">Salvar Alterações</button>
+          <button type="button" class="btn btn-ghost" onclick="document.getElementById('closeModalBtn').click()">Cancelar</button>
+        </div>
+      `;
+      modalEl.classList.remove("hidden");
+    };
+
+    window.openEditVeiculo = function (id) {
+      const item = state.veiculos.find((v) => v.id === id);
+      if (!item) return;
+      state.editing = { type: "veiculo", id };
+      document.getElementById("editModalTitle").textContent = "Editar Veículo";
+
+      modalForm.innerHTML = `
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Marca</label>
+            <input name="marca" type="text" value="${escapeHtml(item.marca || "")}" />
+          </div>
+          <div class="form-group">
+            <label>Modelo</label>
+            <input name="modelo" type="text" value="${escapeHtml(item.modelo)}" required />
+          </div>
+          <div class="form-group">
+            <label>Placa</label>
+            <input name="placa" type="text" value="${escapeHtml(item.placa)}" required />
+          </div>
+          <div class="form-group">
+            <label>Ano</label>
+            <input name="ano" type="text" value="${escapeHtml(item.ano || "")}" />
+          </div>
+          <div class="form-group">
+            <label>Cor</label>
+            <input name="cor" type="text" value="${escapeHtml(item.cor || "")}" />
+          </div>
+          <div class="form-group">
+            <label>Quilometragem (km)</label>
+            <input name="km" type="text" value="${escapeHtml(item.km || "")}" />
+          </div>
+          <div class="form-group col-span-2">
+            <label>Notas</label>
+            <input name="notas" type="text" value="${escapeHtml(item.notas || "")}" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-copper">Salvar Alterações</button>
+          <button type="button" class="btn btn-ghost" onclick="document.getElementById('closeModalBtn').click()">Cancelar</button>
+        </div>
+      `;
+      modalEl.classList.remove("hidden");
+    };
+
+    modalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!state.editing) return;
+      const fd = new FormData(modalForm);
+      const { type, id } = state.editing;
+
+      if (type === "agendamento") {
+        const idx = state.agendamentos.findIndex((a) => a.id === id);
+        if (idx === -1) return;
+        const novoStatus = fd.get("status");
+        state.agendamentos[idx] = {
+          ...state.agendamentos[idx],
+          clienteNome: fd.get("clienteNome").trim(),
+          telefone: fd.get("telefone").trim(),
+          modelo: fd.get("modelo").trim(),
+          placa: normalizePlate(fd.get("placa")),
+          ano: fd.get("ano").trim(),
+          cor: fd.get("cor").trim(),
+          km: fd.get("km").trim(),
+          dataHora: fd.get("dataHora"),
+          servico: fd.get("servico").trim(),
+          status: novoStatus,
+          observacoes: fd.get("observacoes").trim()
+        };
+        writeCollection(STORAGE_KEYS.agendamentos, state.agendamentos);
+        renderAll();
+        closeModal();
+        if (novoStatus === "Concluído") {
+          showToast("Agendamento atualizado para Concluído e movido para a aba Concluídos!");
+          switchTab("concluidos");
+        } else {
+          showToast("Agendamento atualizado.");
+        }
+      } else if (type === "cliente") {
+        const idx = state.clientes.findIndex((c) => c.id === id);
+        if (idx === -1) return;
+        const updatedCpf = formatCpf(fd.get("cpf"));
+        const updatedNome = fd.get("nome").trim();
+        const updatedEmail = fd.get("email").trim();
+        state.clientes[idx] = {
+          ...state.clientes[idx],
+          nome: updatedNome,
+          cpf: updatedCpf,
+          telefone: fd.get("telefone").trim(),
+          email: updatedEmail,
+          observacoes: fd.get("observacoes").trim()
+        };
+        state.veiculos = state.veiculos.map((v) =>
+          v.clienteId === id
+            ? { ...v, clienteNome: updatedNome, clienteCpf: updatedCpf, clienteEmail: updatedEmail }
+            : v
+        );
+        writeCollection(STORAGE_KEYS.veiculos, state.veiculos);
+        writeCollection(STORAGE_KEYS.clientes, state.clientes);
+        populateSelects();
+        renderAll();
+        closeModal();
+        showToast("Cliente atualizado.");
+      } else if (type === "veiculo") {
+        const idx = state.veiculos.findIndex((v) => v.id === id);
+        if (idx === -1) return;
+        state.veiculos[idx] = {
+          ...state.veiculos[idx],
+          marca: fd.get("marca").trim(),
+          modelo: fd.get("modelo").trim(),
+          placa: normalizePlate(fd.get("placa")),
+          ano: fd.get("ano").trim(),
+          cor: fd.get("cor").trim(),
+          km: fd.get("km").trim(),
+          notas: fd.get("notas").trim()
+        };
+        writeCollection(STORAGE_KEYS.veiculos, state.veiculos);
+        populateSelects();
+        renderAll();
+        closeModal();
+        showToast("Veículo atualizado.");
+      }
+    });
+
+    /* Busca em tempo real */
+    document.getElementById("searchAgendamentos").addEventListener("input", renderAgendamentosAtivos);
+    document.getElementById("searchConcluidos").addEventListener("input", renderAgendamentosConcluidos);
+    document.getElementById("searchClientes").addEventListener("input", renderClientes);
+    document.getElementById("searchVeiculos").addEventListener("input", renderVeiculos);
+
+    /* Inicialização */
+    updateClock();
+    setInterval(updateClock, 1000);
+    syncAuthView();
+  </script>
+</body>
+</html>
